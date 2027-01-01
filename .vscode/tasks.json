@@ -1,0 +1,178 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build-debug (windows/x64)",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--debug",
+				"--platform",
+				"windows",
+				"--arch",
+				"x64"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build-debug (windows/arm64)",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--debug",
+				"--platform",
+				"windows",
+				"--arch",
+				"arm64"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build-debug (linux/x64)",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--debug",
+				"--platform",
+				"linux",
+				"--arch",
+				"x64"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build-debug (linux/arm64)",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--debug",
+				"--platform",
+				"linux",
+				"--arch",
+				"arm64"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build-debug (macos/x64)",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--debug",
+				"--platform",
+				"macos",
+				"--arch",
+				"x64"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build-debug (macos/arm64)",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--debug",
+				"--platform",
+				"macos",
+				"--arch",
+				"arm64"
+			],
+			"group": "build",
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "build-release",
+			"type": "shell",
+			"command": "./build.sh",
+			"args": [
+				"--release",
+				"--platform",
+				"${input:targetPlatform}",
+				"--arch",
+				"${input:targetArch}"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"echo": false,
+				"clear": true,
+				"showReuseMessage": false,
+				"focus": false,
+				"panel": "shared"
+			},
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "targetPlatform",
+			"type": "pickString",
+			"description": "Select target platform",
+			"options": [
+				"linux",
+				"windows",
+				"macos"
+			],
+			"default": "windows"
+		},
+		{
+			"id": "targetArch",
+			"type": "pickString",
+			"description": "Select target architecture",
+			"options": [
+				"x64",
+				"arm64"
+			],
+			"default": "x64"
+		}
+	]
+}
